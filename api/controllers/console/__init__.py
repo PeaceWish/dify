@@ -134,6 +134,9 @@ from .workspace import (
     workspace,
 )
 
+# Import enterprise controllers
+from .enterprise import departments, classifications, accounts, app_permissions, dataset_permissions
+
 api.add_namespace(console_ns)
 
 __all__ = [
@@ -165,6 +168,7 @@ __all__ = [
     "datasource_auth",
     "datasource_content_preview",
     "email_register",
+    "enterprise",
     "endpoint",
     "extension",
     "external",
