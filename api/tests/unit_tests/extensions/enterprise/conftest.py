@@ -22,6 +22,7 @@ def db_session() -> Session:
         classification_level,
         enterprise_department,
         enterprise_account,
+        enterprise_dataset,
     )
 
     # Get the engine from session maker
@@ -43,6 +44,26 @@ def db_session() -> Session:
         # Create a mock accounts table for foreign key constraints in the same metadata
         Table(
             "accounts",
+            Base.metadata,
+            Column("id", String(36), primary_key=True),
+            schema=None
+        )
+
+    # Check if datasets table already exists in metadata
+    if "datasets" not in Base.metadata.tables:
+        # Create a mock datasets table for foreign key constraints in the same metadata
+        Table(
+            "datasets",
+            Base.metadata,
+            Column("id", String(36), primary_key=True),
+            schema=None
+        )
+
+    # Check if documents table already exists in metadata
+    if "documents" not in Base.metadata.tables:
+        # Create a mock documents table for foreign key constraints in the same metadata
+        Table(
+            "documents",
             Base.metadata,
             Column("id", String(36), primary_key=True),
             schema=None
