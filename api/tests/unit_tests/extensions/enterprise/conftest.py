@@ -17,6 +17,12 @@ def db_session() -> Session:
     necessary tables, and ensures proper cleanup after the test completes.
     """
     from extensions.enterprise.models.base import Base
+    # Import all enterprise models to register them in Base.metadata
+    from extensions.enterprise.models import (
+        classification_level,
+        enterprise_department,
+        enterprise_account,
+    )
 
     # Get the engine from session maker
     session_maker = session_factory.get_session_maker()
@@ -32,7 +38,17 @@ def db_session() -> Session:
             schema=None
         )
 
-    # Create all tables including the mock tenants table
+    # Check if accounts table already exists in metadata
+    if "accounts" not in Base.metadata.tables:
+        # Create a mock accounts table for foreign key constraints in the same metadata
+        Table(
+            "accounts",
+            Base.metadata,
+            Column("id", String(36), primary_key=True),
+            schema=None
+        )
+
+    # Create all tables including the mock tables
     Base.metadata.create_all(engine)
 
     session = session_factory.get_session_maker()()
